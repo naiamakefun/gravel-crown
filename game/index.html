@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gravel Crown — a quarry kart race</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #15120f;
+    overflow: hidden;
+    font-family: "DejaVu Sans", system-ui, sans-serif;
+  }
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    touch-action: none;
+    cursor: default;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" aria-label="Gravel Crown: a three-lap kart race round a quarry ring road"></canvas>
+<noscript>Gravel Crown needs JavaScript: it draws every frame of the race itself.</noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
