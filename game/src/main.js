@@ -24,6 +24,7 @@ let lastCount = 4;
 
 function startRace() {
   race = createRace(track, SEED);
+  window.__race = race;
   screen = 'racing';
   lastCount = 4;
   input.clear();
