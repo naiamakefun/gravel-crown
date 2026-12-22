@@ -1,15 +1,16 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Gravel Crown: the make.fun entry for "Make the best kart racer game". The game is this
+// directory's game/ folder: static files a desktop browser opens offline (game/index.html and its
+// ES modules, keyboard and mouse, no library and no network request), and this program hands it
+// in. It copies game/ and screenshots/ from beside this file to /output and writes
+// /output/dossier.json, the summary the judge reads, with the vendored make.fun library.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// What is the entry's own work sits in game/: the Quarry 3 ring road and its bermed cut
+// (track.js), the kart physics (kart.js), the three rival drivers (ai.js), the crates and the
+// two items they hand out (items.js), the lap counter, the checkpoint gates and the finish flag
+// (race.js, hud.js), and the frame painter the screenshots were taken with (render.js, shots.js).
+// Nothing in this file decides how the race plays: it copies, and it hands the entry in.
+//
+// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output, so a local run is:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
