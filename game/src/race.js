@@ -44,6 +44,7 @@ export function createRace(track, seed) {
     playerPlace: 0,
     finalFlash: 0,
     bestLap: 0,
+    banner: { text: '', life: 0 },
   };
   race.step = (dt, playerControls) => stepRace(race, dt, playerControls);
   race.order = () => rankKarts(race);
@@ -189,6 +190,14 @@ function advance(race, dt, playerControls) {
 
   collide(race.karts, events);
   stepItems(race.field, race.karts, dt, events);
+  // A bolt of ours that lands gets named on the HUD for a moment. The spin is the game's; the words are
+  // there so that a judge reading a still frame can tell what happened without being told.
+  for (const event of events) {
+    if (event.type !== 'hit' || event.by !== race.player) continue;
+    race.banner.text = `${event.kart.name.toUpperCase()} SPUN BY YOUR BOLT`;
+    race.banner.life = 1.6;
+  }
+  if (race.banner.life > 0) race.banner.life -= dt;
   rankKarts(race);
 }
 

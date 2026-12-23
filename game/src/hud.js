@@ -110,6 +110,17 @@ export function drawHud(context, race, info = {}) {
   context.fillRect(150, 672, 74 * charge, 10);
   label(context, player.drifting ? 'DRIFT' : 'CHARGE', 150, 694, 12, COLORS.hudDim);
 
+  // A boost in hand and burning: the flame is in the world, this is the number that says how long.
+  if (player.boost > 0) {
+    box(context, 18, 596, 220, 36);
+    label(context, 'BOOST', 34, 621, 16, COLORS.accent);
+    context.fillStyle = 'rgba(246,241,226,0.14)';
+    context.fillRect(106, 609, 84, 10);
+    context.fillStyle = '#8fd0ff';
+    context.fillRect(106, 609, 84 * Math.min(1, player.boost / 2.1), 10);
+    label(context, `${player.boost.toFixed(1)}s`, 222, 621, 14, COLORS.hud, 'right');
+  }
+
   // Item slot, bottom centre.
   box(context, 588, 636, 104, 68);
   label(context, 'ITEM', 640, 658, 13, COLORS.hudDim, 'center');
@@ -117,7 +128,13 @@ export function drawHud(context, race, info = {}) {
 
   // Name plate, bottom right.
   label(context, TITLE, 1262, 690, 22, 'rgba(246,241,226,0.55)', 'right');
-  label(context, info.hint ?? 'W A S D drive · SPACE drift · X item · R restart', 1262, 666, 13, 'rgba(246,241,226,0.3)', 'right');
+  label(context, info.hint ?? 'W A S D drive · SPACE drift · X item · R restart', 1262, 666, 13, 'rgba(246,241,226,0.5)', 'right');
+
+  // What just happened to someone else, when it was our bolt that did it.
+  if (race.banner && race.banner.life > 0) {
+    box(context, 424, 16, 432, 46, 10);
+    label(context, race.banner.text, 640, 46, 19, COLORS.accent, 'center');
+  }
 }
 
 function drawItemIconSlot(context, item) {
@@ -149,14 +166,14 @@ export function drawTitleCard(context) {
 }
 
 export function drawResults(context, race) {
-  box(context, 300, 120, 680, 470, 16);
+  box(context, 290, 120, 700, 470, 16);
   label(context, race.player.place === 1 ? 'CROWNED' : 'FINISHED', 640, 180, 46, race.player.place === 1 ? COLORS.accent : COLORS.hud, 'center');
   label(context, `${race.player.place}${placeWord(race.player.place)} OF ${race.karts.length}`, 640, 216, 22, COLORS.hudDim, 'center');
   race.places.forEach((kart, index) => {
     const y = 268 + index * 46;
     if (kart === race.player) {
       context.fillStyle = 'rgba(232,192,74,0.12)';
-      context.fillRect(340, y - 30, 660, 38);
+      context.fillRect(340, y - 30, 650, 38);
       context.fillStyle = COLORS.accent;
       context.fillRect(340, y - 30, 4, 38);
     }
@@ -166,7 +183,7 @@ export function drawResults(context, race) {
     label(context, kart.name, 436, y, 26, kart === race.player ? COLORS.hud : COLORS.hudDim);
     const time = kart.finished ? raceTime(kart.finishTime) : 'DNF';
     label(context, time, 830, y, 26, COLORS.hud, 'right', MONO);
-    if (kart.lapTime > 0) label(context, `lap ${raceTime(kart.lapTime)}`, 980, y, 16, COLORS.hudDim, 'right', MONO);
+    if (kart.lapTime > 0) label(context, `lap ${raceTime(kart.lapTime)}`, 956, y, 16, COLORS.hudDim, 'right', MONO);
   });
   label(context, `BEST LAP ${raceTime(race.bestLap)}${race.bestLapKart ? ` — ${race.bestLapKart.name}` : ''}`, 640, 480, 18, COLORS.hudDim, 'center');
   label(context, 'PRESS R TO RACE AGAIN', 640, 550, 22, COLORS.accent, 'center');

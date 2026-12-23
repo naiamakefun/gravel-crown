@@ -1,6 +1,7 @@
 // The crates on the ring and what they hand out, the two pickups themselves, and the bolt in flight.
-// The odds are read from the kart's place, not from its luck alone: the further back, the likelier a
-// boost, so a race can still be won from fourth.
+// The odds are read from the kart's place, not from its luck alone (ITEM_ODDS in config.js: index 0,
+// the leader, gets a boost 30% of the time; the last place gets one 85% of the time), so a race can
+// still be won from fourth. The bolt homes inside 340 px and a 0.9 rad cone for 1.5 s.
 
 import { ITEMS, ITEM_ODDS, CRATES, CRATE_OFFSET, KART } from './config.js';
 import { startBoost, spinKart } from './kart.js';

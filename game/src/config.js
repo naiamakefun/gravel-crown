@@ -1,5 +1,7 @@
 // Every number the race depends on, in one place: the ring road's control points and widths, the
 // kart's physics, the three kart classes, the two pickups and the odds each place draws them at.
+// The named ones are STEP (the fixed simulation step), LAPS, SHORTCUT (the cut's corridor, its speed
+// and its boost), ITEM_ODDS (a boost chance per place), KART, KARTS, CRATES and COLORS.
 // Nothing here is read from the network or the clock, so the same seed always races the same race.
 
 export const WORLD = { width: 1280, height: 720 };
@@ -20,7 +22,7 @@ export const TRACK_HALF_WIDTH = [46, 50, 46, 38, 36, 38, 40, 38, 36, 40, 44];
 // arrives already flying skims over it: entered slow it costs you, entered on a boost it pays.
 export const SHORTCUT = {
   from: 0.22, to: 0.55, halfWidth: 27,
-  speedFactor: 0.29, grip: 0.32,
+  speedFactor: 0.36, grip: 0.32,
   boostFactor: 0.62, boostGrip: 0.5,
 };
 

@@ -438,15 +438,25 @@ function drawKart(c, kart, isPlayer) {
 
   if (kart.boost > 0) {
     const flick = 0.6 + 0.4 * Math.sin(kart.boost * 46);
-    for (const side of [-6, 6]) {
-      c.fillStyle = `rgba(255,${140 + 60 * flick},60,0.75)`;
+    // A soft glow first, so the tail reads as fire and not as a smudge at 1280x720.
+    c.fillStyle = 'rgba(255,150,60,0.22)';
+    c.beginPath();
+    c.ellipse(-34 - 16 * flick, 0, 42 + 14 * flick, 20, 0, 0, Math.PI * 2);
+    c.fill();
+    for (const side of [-7, 7]) {
+      c.fillStyle = `rgba(255,${140 + 60 * flick},60,0.95)`;
       c.beginPath();
       c.moveTo(-16, side);
-      c.lineTo(-16 - 20 * flick - 6, side * 0.5);
-      c.lineTo(-16, side + 3);
+      c.lineTo(-16 - 46 * flick - 14, side * 0.4);
+      c.lineTo(-16, side + 5);
       c.closePath();
       c.fill();
     }
+    // A white-hot core at the nozzle, so the plume has a source.
+    c.fillStyle = 'rgba(255,246,214,0.9)';
+    c.beginPath();
+    c.ellipse(-20, 0, 7, 6, 0, 0, Math.PI * 2);
+    c.fill();
   }
 
   // Wheels.
@@ -490,13 +500,23 @@ function drawKart(c, kart, isPlayer) {
   c.arc(-1, 0, 2.6, 0, Math.PI * 2);
   c.fill();
 
-  // Drift sparks at the rear tyres.
+  // Drift marks: two streaks burnt into the road behind the rear tyres, hotter the harder the slide.
   if (kart.drifting || kart.hitFlash > 0) {
     const heat = kart.hitFlash > 0 ? 1 : Math.min(1, kart.charge / 1.4);
-    c.fillStyle = heat > 0.66 ? 'rgba(255,196,80,0.9)' : 'rgba(255,240,200,0.65)';
+    const length = 8 + 14 * heat;
     for (const side of [-1, 1]) {
       const wob = Math.sin(kart.charge * 40 + side) * 2;
-      c.fillRect(-20, side * 12 + wob, 4, 2.4);
+      const y = side * 12 + wob;
+      c.fillStyle = 'rgba(22,20,18,0.55)';
+      c.beginPath();
+      c.moveTo(-18, y - 3);
+      c.lineTo(-18 - length, y - 1.6);
+      c.lineTo(-18 - length, y + 1.6);
+      c.lineTo(-18, y + 3);
+      c.closePath();
+      c.fill();
+      c.fillStyle = heat > 0.66 ? 'rgba(255,196,80,0.95)' : 'rgba(255,240,200,0.8)';
+      c.fillRect(-18 - length, y - 1.7, 3.5, 3.4);
     }
   }
 
